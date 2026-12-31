@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171321">
+  <meta name="description" content="A calm, guided tarot card lookup for the card in your hand.">
+  <title>Arcana — find the card in your hand</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="shell topbar">
+    <a class="brand" href="#top" aria-label="Arcana home"><span class="brand-mark" aria-hidden="true"></span><span class="brand-name">arcana</span></a>
+    <nav class="topnav" aria-label="Main navigation"><a href="#lookup">Find your card</a><a href="#library">Browse the deck</a><a href="#history">Recent cards</a></nav>
+  </header>
+
+  <main id="top">
+    <section class="shell hero" id="lookup" aria-labelledby="page-title">
+      <div class="hero-orbit" aria-hidden="true"></div>
+      <p class="eyebrow">A quiet space for reflection</p>
+      <h1 id="page-title">Meet the card<br>in your hand.</h1>
+      <p class="hero-copy">No need to know its name. Choose the family, find its number or figure, then turn it toward the light you saw.</p>
+      <p class="data-status" id="data-status" role="status" aria-live="polite"><span class="status-mark" aria-hidden="true"></span><span id="data-status-text">Preparing the deck…</span>
+        <button class="text-button" id="retry-load" type="button" hidden>Try again</button></p>
+
+      <form class="lookup-panel" id="lookup-form">
+        <div class="lookup-heading"><span class="step-number">01</span><div><p class="panel-kicker">Begin with what you see</p><h2>Find your card</h2></div></div>
+        <div class="lookup-fields">
+          <label class="field-group" for="family-select"><span class="field-label">Card family</span>
+            <select id="family-select" name="family" required disabled><option value="major">Major Arcana</option><option value="Wands">Wands</option>
+              <option value="Cups">Cups</option><option value="Swords">Swords</option>
+              <option value="Pentacles">Pentacles</option></select></label>
+          <label class="field-group" for="card-select"><span class="field-label">Number or figure</span><select id="card-select" name="card" required disabled><option value="">Loading card choices…</option>
+          </select></label>
+        </div>
+        <fieldset class="orientation-fieldset" id="orientation-choice" disabled>
+          <legend class="field-label">How is it facing?</legend>
+          <div class="orientation-options">
+            <label class="orientation-option"><input type="radio" name="orientation" value="upright" checked><span class="orientation-glyph" aria-hidden="true">↑</span><span><strong>Upright</strong>
+              <small>As drawn</small></span></label>
+            <label class="orientation-option"><input type="radio" name="orientation" value="reversed"><span class="orientation-glyph reversed-glyph" aria-hidden="true">↑</span>
+              <span><strong>Reversed</strong><small>Turned around</small></span></label>
+          </div>
+        </fieldset>
+        <p class="form-message" id="form-message" aria-live="polite"></p>
+        <button class="primary-button" id="reveal-button" type="submit" disabled>Reveal its meaning <span aria-hidden="true">↗</span></button>
+      </form>
+    </section>
+
+    <section class="shell result-section" id="reading" aria-labelledby="result-heading">
+      <div class="result-rule"><span>02</span><span>Take a moment with what appears</span></div>
+      <article class="result-panel is-empty" id="result-panel" aria-live="polite" aria-atomic="true">
+        <div class="result-card-art" aria-hidden="true"><span class="result-card-frame"></span><span class="result-star">✧</span></div>
+        <div class="result-content">
+          <p class="result-family" id="result-family">Your card will appear here</p>
+          <h2 id="result-heading">A meaning, when you’re ready.</h2>
+          <p class="result-orientation" id="result-orientation"></p>
+          <p class="result-meaning" id="result-meaning">Choose a family and identity above to begin.</p>
+          <details class="source-description" id="source-details" hidden><summary>Look closer at the card</summary><p id="source-description"></p></details>
+        </div>
+      </article>
+    </section>
+
+    <section class="history-section" id="history" aria-labelledby="history-title">
+      <div class="shell">
+        <div class="section-heading-row history-heading-row">
+          <div><p class="eyebrow">Held in this visit</p><h2 id="history-title">Recent cards</h2></div>
+          <button class="text-button" id="clear-history" type="button" disabled>Clear history</button>
+        </div>
+        <p class="section-intro">Your lookups stay here only while this page is open.</p>
+        <p class="history-empty" id="history-empty">Cards you explore will gather here for easy return.</p>
+        <ol class="history-list" id="history-list" aria-label="Recent card lookups"></ol>
+      </div>
+    </section>
+
+    <section class="library-section" id="library" aria-labelledby="library-title">
+      <div class="shell">
+        <div class="section-heading-row library-heading-row">
+          <div><p class="eyebrow">A familiar deck, one card at a time</p><h2 id="library-title">Browse the deck</h2></div>
+          <p class="library-intro">Search a name, suit, symbol, or phrase. Select any card to bring its meaning forward.</p>
+        </div>
+        <div class="library-tools">
+          <label class="search-wrap"><span class="search-icon" aria-hidden="true">⌕</span>
+            <input class="search-input" id="card-search" type="search" placeholder="Search the deck…" autocomplete="off" aria-label="Search cards by name, family, description, or meaning" disabled></label>
+          <label class="filter-group" for="library-family"><span class="visually-hidden">Filter by family</span><select id="library-family" disabled><option value="all">Every family</option>
+            <option value="major">Major Arcana</option><option value="Wands">Wands</option><option value="Cups">Cups</option><option value="Swords">Swords</option><option value="Pentacles">Pentacles</option>
+          </select></label>
+        </div>
+        <p class="library-count" id="library-count" aria-live="polite">Waiting for the deck…</p>
+        <div class="library-grid" id="library-grid" aria-label="Tarot cards"></div>
+        <p class="library-empty" id="library-empty" hidden></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">A moment for perspective, not prediction. <span aria-hidden="true">✦</span> Trust what resonates.<br><small class="footer-attribution">With thanks to <a href="https://gist.github.com/ajzeigert/32461d73c17cfd8fd475c0049db451f5" target="_blank" rel="noopener noreferrer">the tarot data contributor on GitHub</a>.</small></footer>
+  <script src="node.js"></script>
+</body>
+</html>
